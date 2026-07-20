@@ -7,7 +7,6 @@ import os
 import sys
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional
 import logging
@@ -296,8 +295,7 @@ async def build_database():
         "message": "Knowledge base rebuilt successfully."
     }
 
-# Mount static files for frontend (must come after API routes but before running the app)
-app.mount("/", StaticFiles(directory="../frontend/dist", html=True), name="frontend")
+
 
 
 # ============================================================
